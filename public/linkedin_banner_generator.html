@@ -247,8 +247,8 @@
       <span>Dark Terminal & Telemetry (Illuminated)</span>
     </button>
     <button class="tab-btn" data-style="2">
-      <span class="badge">Style 2</span>
-      <span>Linear Minimalist (Balanced)</span>
+      <span class="badge">Style 2 (Recommended)</span>
+      <span>Pure Editorial Typography (Timeless & Zero-Blur)</span>
     </button>
   </div>
 
@@ -297,8 +297,8 @@
         desc: "Text pushed to X=570px. Terminal framed with a clean slate border and balanced vertical padding, stopping it from drowning in LinkedIn's dark mode."
       },
       2: {
-        title: "Style 2: Linear / Editorial Minimalist (Balanced & Grounded)",
-        desc: "Clean Swiss engineering grid with technical coordinates, deliverables matrix, and ample breathing room."
+        title: "Style 2: Pure Editorial Typography (Timeless & Zero-Blur)",
+        desc: "High-craft Swiss typography shifted past the avatar safe zone (X=580px). No clutter, no tiny diagram boxes that will go obsolete or blur. 100% crisp on every device."
       }
     };
 
@@ -598,13 +598,26 @@
     }
 
     // =========================================================================
-    // STYLE 2: LINEAR EDITORIAL MINIMALIST
+    // STYLE 2: PURE EDITORIAL TYPOGRAPHY (TIMELESS & ZERO-BLUR)
     // =========================================================================
     function drawStyle2_Editorial(W, H) {
+      // 1. Warm Alabaster Canvas
       ctx.fillStyle = "#F6F4EE";
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
+      // Subtle architectural grid
+      ctx.strokeStyle = "rgba(28, 25, 23, 0.04)";
+      ctx.lineWidth = 1.5;
+      const gridSize = 88;
+      for (let x = 0; x < W; x += gridSize) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += gridSize) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // 2. Swiss Outer Frame with Corner Crosshairs
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.09)";
       ctx.lineWidth = 2;
       ctx.strokeRect(55, 55, W - 110, H - 110);
 
@@ -613,54 +626,45 @@
       drawCrosshairBold(ctx, 55, H - 55);
       drawCrosshairBold(ctx, W - 55, H - 55);
 
-      ctx.font = "700 15px 'IBM Plex Mono', monospace";
+      // 3. Technical Coordinates Header
+      ctx.font = "700 16px 'IBM Plex Mono', monospace";
       ctx.fillStyle = "#6B7280";
       ctx.fillText("LOC: 12°58'N 77°35'E // BLR, KA", 90, 95);
-      ctx.fillText("SYS: BDSN-EDITORIAL // AI & SYSTEMS", W - 430, 95);
+      ctx.fillText("SYS: BDSN-EDITORIAL // PRODUCTION INTELLIGENCE", W - 560, 95);
 
-      const startX = 570;
+      // 4. Hero Content: Shifted to X = 580px for full Avatar Clearance on all devices
+      const startX = 580;
 
-      ctx.font = "800 23px 'IBM Plex Mono', monospace";
+      // Emerald Monogram Tag
+      ctx.font = "800 24px 'IBM Plex Mono', monospace";
       ctx.fillStyle = "#059669";
-      ctx.fillText("// ESARAPU VARUN", startX, 160);
+      ctx.fillText("// ESARAPU VARUN", startX, 175);
 
-      ctx.font = "900 86px 'Plus Jakarta Sans', sans-serif";
+      // Main Headline (Huge 88px, Tight Negative Tracking)
+      ctx.font = "900 88px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = "#0A0A0A";
       ctx.letterSpacing = "-0.045em";
-      ctx.fillText("Architecting the", startX, 255);
-      ctx.fillText("intelligence layer.", startX, 345);
+      ctx.fillText("Architecting the", startX, 275);
+      ctx.fillText("intelligence layer.", startX, 368);
 
+      // Emerald Accent Bar
+      ctx.fillStyle = "#10B981";
+      ctx.fillRect(startX + 825, 304, 7, 70);
+
+      // Subtitle
       ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
       ctx.fillStyle = "#374151";
       ctx.letterSpacing = "-0.015em";
-      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 415);
+      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 435);
 
-      const matX = 1860;
-      const matY = 150;
-      const matW = 1150;
-      const matH = 460;
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.strokeStyle = "#D1D5DB";
-      ctx.lineWidth = 2;
-      roundRect(ctx, matX, matY, matW, matH, 20);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = "700 17px 'IBM Plex Mono', monospace";
-      ctx.fillStyle = "#0F172A";
-      ctx.fillText("VERIFIED PRODUCTION DELIVERABLES", matX + 36, matY + 45);
-
-      drawMatrixRow(ctx, matX + 36, matY + 95, "Auto-STAIR", "Agentic Multi-Hop RAG", "LangGraph • Trie Routing • HuggingFace Live");
-      drawMatrixRow(ctx, matX + 36, matY + 185, "Cinematch", "Distributed Recommender", "PySpark 3.5 MLlib ALS (32M+ Records) • sub-15ms");
-      drawMatrixRow(ctx, matX + 36, matY + 275, "Edge Emotion", "Acoustic ML Inference", "Librosa MFCC • 1D CNN • Raspberry Pi Silicon");
-      drawMatrixRow(ctx, matX + 36, matY + 365, "Backend APIs", "High-Throughput Services", "FastAPI • Django REST • Docker • AWS S3/EC2");
-
-      const statY = 530;
+      // 5. Four Clean Metric Columns at Bottom (Y = 550)
+      const statY = 550;
       drawEditorialMetric(ctx, startX, statY, "ROLE", "Jr. AI & ML Engineer", "D Square Consulting");
-      drawEditorialMetric(ctx, startX + 440, statY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation");
-      drawEditorialMetric(ctx, startX + 880, statY, "LATENCY", "Sub-15ms Inference", "PySpark & FastAPI");
+      drawEditorialMetric(ctx, startX + 560, statY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation");
+      drawEditorialMetric(ctx, startX + 1180, statY, "LATENCY", "Sub-15ms Inference", "PySpark & FastAPI");
+      drawEditorialMetric(ctx, startX + 1750, statY, "PORTFOLIO", "e-varun-portfolio.vercel.app ↗", "Verified Production Systems");
 
+      // Bottom Right URL Pill
       drawUrlPill(ctx, W, H, "#0A0A0A", "#FFFFFF", "#D1D5DB");
     }
 
