@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Varun Esarapu — LinkedIn Banner Studio (Pure Editorial Minimalist)</title>
+  <title>Varun Esarapu — Right-Aligned LinkedIn Banner Studio (PFP Safe)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -34,13 +34,13 @@
       margin-bottom: 20px;
     }
     .header-title h1 {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: #FFFFFF;
       letter-spacing: -0.025em;
     }
     .header-title p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #10B981;
       margin-top: 4px;
       font-family: 'IBM Plex Mono', monospace;
@@ -55,7 +55,7 @@
       padding: 8px;
       border-radius: 14px;
       border: 1px solid #1F2430;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .tab-btn {
       flex: 1;
@@ -64,7 +64,6 @@
       padding: 12px 18px;
       border-radius: 10px;
       color: #9CA3AF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -99,90 +98,73 @@
     }
     .actions-bar {
       display: flex;
-      gap: 10px;
+      gap: 12px;
+      align-items: center;
       flex-wrap: wrap;
     }
-    .action-btn {
+    button.action-btn {
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    }
+    .btn-download {
+      background-color: #10B981;
+      color: #022C22;
+    }
+    .btn-download:hover {
+      background-color: #34D399;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
     }
     .btn-outline {
-      background: #161A23;
-      border: 1px solid #283040;
-      color: #E2E8F0;
+      background-color: #141720;
+      color: #E5E7EB;
+      border-color: #272E3F;
     }
     .btn-outline:hover {
-      background: #202736;
-      border-color: #3B465C;
-    }
-    .btn-download-native {
-      background: #10B981;
-      border: 1px solid #10B981;
-      color: #022C22;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-    }
-    .btn-download-native:hover {
-      background: #059669;
-      transform: translateY(-1px);
-    }
-    .btn-download-retina {
-      background: #1E293B;
-      border: 1px solid #334155;
-      color: #F8FAFC;
-    }
-    .btn-download-retina:hover {
-      background: #334155;
+      background-color: #1E2433;
       color: #FFFFFF;
     }
-
     .banner-frame {
-      max-width: 1260px;
-      width: 100%;
-      aspect-ratio: 4 / 1;
       position: relative;
-      background: #0D0F15;
+      width: 100%;
+      max-width: 1260px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      margin-bottom: 20px;
+      box-shadow: 0 35px 80px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      background: #F6F4EE;
     }
     canvas {
-      width: 100%;
-      height: 100%;
       display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1584 / 396;
     }
-
-    /* Mock LinkedIn Profile Overlay */
     .mock-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      display: none;
-    }
-    .mock-overlay.active {
-      display: block;
+      display: block; /* Active by default to show safe zone */
     }
     .mock-avatar {
       position: absolute;
-      bottom: -40px;
-      left: 36px;
-      width: 165px;
-      height: 165px;
+      bottom: -48px;
+      left: 45px;
+      width: 155px;
+      height: 155px;
       border-radius: 50%;
       border: 5px solid #08090C;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      background: #161A23;
+      background: #181B22;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .mock-avatar img {
       width: 100%;
@@ -191,26 +173,26 @@
     }
     .mock-label {
       position: absolute;
-      bottom: 24px;
-      left: 215px;
-      background: rgba(16, 185, 129, 0.92);
+      bottom: 18px;
+      left: 220px;
+      background: rgba(16, 185, 129, 0.95);
       color: #022C22;
-      font-size: 12px;
-      font-weight: 800;
-      font-family: 'IBM Plex Mono', monospace;
       padding: 6px 14px;
       border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
       letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
-
     .style-details {
       max-width: 1260px;
       width: 100%;
+      margin-top: 24px;
       background: #111319;
       border: 1px solid #1F2430;
       border-radius: 14px;
-      padding: 18px 24px;
+      padding: 20px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -223,7 +205,7 @@
       margin-bottom: 4px;
     }
     .style-info p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #9CA3AF;
       line-height: 1.5;
     }
@@ -233,19 +215,19 @@
 
   <div class="header-bar">
     <div class="header-title">
-      <h1>LinkedIn Banner Studio (Pure Editorial Minimalist)</h1>
-      <p>Content on Left • Nothing on Right • Full Avatar Clearance • Zero-Blur</p>
+      <h1>LinkedIn Banner Studio — Right-Aligned (PFP Safe Sanctuary)</h1>
+      <p>Left side 100% clear of text • Unobstructed Avatar • Zero Blur</p>
     </div>
     <div class="actions-bar">
       <button class="action-btn btn-outline" id="toggleMock">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Toggle Avatar Overlay</span>
+        <span>Toggle PFP Safe Zone</span>
       </button>
-      <button class="action-btn btn-download-native" id="downloadNativeBtn">
+      <button class="action-btn btn-download" id="downloadNativeBtn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        <span>Download 1× Native (1584×396 PNG) [Recommended]</span>
+        <span>Download 1× Native (1584×396 PNG) [Zero-Blur]</span>
       </button>
-      <button class="action-btn btn-download-retina" id="downloadRetinaBtn">
+      <button class="action-btn btn-outline" id="downloadRetinaBtn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         <span>Download 2× Retina (3168×792 PNG)</span>
       </button>
@@ -255,15 +237,15 @@
   <div class="tabs-container">
     <button class="tab-btn active" data-style="1">
       <span class="badge">Style 1</span>
-      <span>Warm Alabaster & Emerald (Architectural)</span>
+      <span>Warm Alabaster & Emerald (Editorial Light)</span>
     </button>
     <button class="tab-btn" data-style="2">
       <span class="badge">Style 2</span>
-      <span>Dark Obsidian & Emerald (Terminal/Telemetry)</span>
+      <span>Dark Obsidian & Electric Emerald (Linear Slate)</span>
     </button>
     <button class="tab-btn" data-style="3">
       <span class="badge">Style 3</span>
-      <span>Swiss Ivory & Graphite (Editorial)</span>
+      <span>Architectural Blueprint (Titanium Grid)</span>
     </button>
   </div>
 
@@ -275,18 +257,18 @@
         <img src="/varun_portrait_poster.jpg" alt="PFP" onerror="this.src='/me.jpg'">
       </div>
       <div class="mock-label">
-        👈 Avatar Safe Zone (Zero Coverage)
+        ✓ 100% Clean PFP Sanctuary (Covers Nothing)
       </div>
     </div>
   </div>
 
   <div class="style-details">
     <div class="style-info">
-      <h3 id="styleHeading">Style 1: Warm Alabaster & Emerald (Architectural)</h3>
-      <p id="styleDesc">Clean content on the left with full circular avatar clearance. Serene architectural whitespace on the right. Timeless, professional, and razor-sharp on every device.</p>
+      <h3 id="styleHeading">Style 1: Warm Alabaster & Emerald (Editorial Light)</h3>
+      <p id="styleDesc">Entire left side is kept completely clear so your LinkedIn profile picture never overlaps any text. All content is placed boldly on the right side.</p>
     </div>
     <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; color: #10B981; white-space: nowrap;">
-      ● Pure Left-Aligned Layout
+      ● PFP Safe • High-DPI
     </div>
   </div>
 
@@ -305,21 +287,21 @@
 
     const styleDescriptions = {
       1: {
-        title: "Style 1: Warm Alabaster & Emerald (Architectural)",
-        desc: "Warm alabaster surface with subtle grid, emerald kicker '// ESARAPU VARUN', bold headline, and 3 clean engineering metric columns. Right side is pure, serene breathing room."
+        title: "Style 1: Warm Alabaster & Emerald (Editorial Light)",
+        desc: "Warm architectural background with left sanctuary. Executive typography on right: Headline + Subtitle + Role, Academic, Latency metrics."
       },
       2: {
-        title: "Style 2: Dark Obsidian & Emerald (Terminal/Telemetry)",
-        desc: "Deep obsidian slate with cybernetic dot grid, glowing emerald kicker, high-contrast white typography. Sleek, technical, and perfectly contrast-balanced."
+        title: "Style 2: Dark Obsidian & Electric Emerald (Linear Slate)",
+        desc: "Deep obsidian slate with electric emerald telemetry accents. Bold pure white headline and crisp high-contrast metrics."
       },
       3: {
-        title: "Style 3: Swiss Ivory & Graphite (Editorial)",
-        desc: "David Whyte editorial aesthetic on warm ivory paper with slate graphite typography and teal accent. Sophisticated, minimalist, and timeless."
+        title: "Style 3: Architectural Blueprint (Titanium Grid)",
+        desc: "Precision engineering titanium with subtle hairline coordinate crosshairs and structured systems metrics."
       }
     };
 
     toggleMock.addEventListener('click', () => {
-      mockOverlay.classList.toggle('active');
+      mockOverlay.style.display = mockOverlay.style.display === 'none' ? 'block' : 'none';
     });
 
     tabBtns.forEach(btn => {
@@ -332,9 +314,6 @@
         renderBanner();
       });
     });
-
-    const SANS = "'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-    const MONO = "'IBM Plex Mono', 'Fira Code', Consolas, 'Courier New', monospace";
 
     function setupContext(ctx) {
       ctx.imageSmoothingEnabled = true;
@@ -350,51 +329,160 @@
       ctx.clearRect(0, 0, W, H);
 
       if (currentStyle === 1) {
-        drawBanner(W, H, {
-          bg: "#F6F4EE",
-          gridColor: "rgba(28, 25, 23, 0.045)",
-          kickerColor: "#059669",
-          headlineColor: "#0A0A0A",
-          subtitleColor: "#374151",
-          colHeaderColor: "#64748B",
-          colValueColor: "#0A0A0A",
-          colSubColor: "#4B5563"
-        });
+        drawRightAligned_Alabaster(W, H);
       } else if (currentStyle === 2) {
-        drawBanner(W, H, {
-          bg: "#0A0C10",
-          gridColor: "rgba(255, 255, 255, 0.04)",
-          kickerColor: "#10B981",
-          headlineColor: "#FFFFFF",
-          subtitleColor: "#94A3B8",
-          colHeaderColor: "#64748B",
-          colValueColor: "#F1F5F9",
-          colSubColor: "#94A3B8",
-          isDark: true
-        });
+        drawRightAligned_Obsidian(W, H);
       } else if (currentStyle === 3) {
-        drawBanner(W, H, {
-          bg: "#FAF9F5",
-          gridColor: "rgba(0, 0, 0, 0.035)",
-          kickerColor: "#0D9488",
-          headlineColor: "#111827",
-          subtitleColor: "#4B5563",
-          colHeaderColor: "#94A3B8",
-          colValueColor: "#111827",
-          colSubColor: "#64748B"
-        });
+        drawRightAligned_Blueprint(W, H);
       }
     }
 
-    function drawBanner(W, H, theme) {
-      // 1. Background Surface
-      ctx.fillStyle = theme.bg;
+    // =========================================================================
+    // STYLE 1: WARM ALABASTER & EMERALD (EDITORIAL LIGHT)
+    // =========================================================================
+    function drawRightAligned_Alabaster(W, H) {
+      // 1. Warm Alabaster Canvas
+      ctx.fillStyle = "#F5F3ED";
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Subtle Architectural Grid (Left to Right)
-      ctx.strokeStyle = theme.gridColor;
+      // Subtle Architectural Grid
+      ctx.strokeStyle = "rgba(28, 25, 23, 0.045)";
       ctx.lineWidth = 1.5;
-      const step = 88;
+      const gridSize = 88;
+      for (let x = 0; x < W; x += gridSize) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += gridSize) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Subtle divider line at X = 1180 separating PFP zone from content
+      ctx.strokeStyle = "rgba(28, 25, 23, 0.08)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1180, 80);
+      ctx.lineTo(1180, H - 80);
+      ctx.stroke();
+
+      // CONTENT POSITION: Shifted completely to the right side (startX = 1320)
+      const startX = 1320;
+
+      // 1. Tag
+      ctx.font = "700 24px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = "#059669";
+      ctx.fillText("// ESARAPU VARUN", startX, 150);
+
+      // 2. Headline (Huge, Bold, Razor-Sharp)
+      ctx.font = "900 86px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#0A0A0A";
+      ctx.letterSpacing = "-0.045em";
+      ctx.fillText("Architecting the", startX, 252);
+      ctx.fillText("intelligence layer.", startX, 348);
+
+      // 3. Subtitle
+      ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#475569";
+      ctx.letterSpacing = "-0.015em";
+      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 425);
+
+      // 4. Subtle separator line above pillars
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(startX, 490);
+      ctx.lineTo(W - 140, 490);
+      ctx.stroke();
+
+      // 5. 3 Metrics / Pillars at the bottom
+      const pillarY = 550;
+      drawPillarColumn(ctx, startX, pillarY, "ROLE", "Jr. AI & ML Engineer", "D Square Consulting", "#059669", "#0A0A0A", "#4B5563");
+      drawPillarColumn(ctx, startX + 560, pillarY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation", "#059669", "#0A0A0A", "#4B5563");
+      drawPillarColumn(ctx, startX + 1180, pillarY, "LATENCY", "Sub-15ms Inference", "PySpark & FastAPI", "#059669", "#0A0A0A", "#4B5563");
+
+      // Clean portfolio link in bottom-right corner
+      drawUrlPill(ctx, W, H, "#0A0A0A", "#FFFFFF", "#CBD5E1");
+    }
+
+    // =========================================================================
+    // STYLE 2: DARK OBSIDIAN & ELECTRIC EMERALD (LINEAR SLATE)
+    // =========================================================================
+    function drawRightAligned_Obsidian(W, H) {
+      // 1. Deep Obsidian Slate Canvas
+      ctx.fillStyle = "#090B10";
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Dot Grid
+      ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+      for (let x = 30; x < W; x += 54) {
+        for (let y = 30; y < H; y += 54) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Outer frame line
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(30, 30, W - 60, H - 60);
+
+      // Divider line
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1180, 80);
+      ctx.lineTo(1180, H - 80);
+      ctx.stroke();
+
+      const startX = 1320;
+
+      // 1. Tag
+      ctx.font = "700 24px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = "#10B981";
+      ctx.fillText("// ESARAPU VARUN", startX, 150);
+
+      // 2. Headline
+      ctx.font = "900 86px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.letterSpacing = "-0.045em";
+      ctx.fillText("Architecting the", startX, 252);
+      ctx.fillText("intelligence layer.", startX, 348);
+
+      // 3. Subtitle
+      ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#94A3B8";
+      ctx.letterSpacing = "-0.015em";
+      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 425);
+
+      // 4. Separator
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(startX, 490);
+      ctx.lineTo(W - 140, 490);
+      ctx.stroke();
+
+      // 5. 3 Metrics / Pillars
+      const pillarY = 550;
+      drawPillarColumn(ctx, startX, pillarY, "ROLE", "Jr. AI & ML Engineer", "D Square Consulting", "#10B981", "#FFFFFF", "#94A3B8");
+      drawPillarColumn(ctx, startX + 560, pillarY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation", "#10B981", "#FFFFFF", "#94A3B8");
+      drawPillarColumn(ctx, startX + 1180, pillarY, "LATENCY", "Sub-15ms Inference", "PySpark & FastAPI", "#10B981", "#FFFFFF", "#94A3B8");
+
+      drawUrlPill(ctx, W, H, "#FFFFFF", "#141A26", "#2D3748");
+    }
+
+    // =========================================================================
+    // STYLE 3: ARCHITECTURAL BLUEPRINT (TITANIUM GRID)
+    // =========================================================================
+    function drawRightAligned_Blueprint(W, H) {
+      // 1. Titanium Warm Gray
+      ctx.fillStyle = "#ECEAE4";
+      ctx.fillRect(0, 0, W, H);
+
+      // High-contrast Blueprint Grid
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.065)";
+      ctx.lineWidth = 1.5;
+      const step = 72;
       for (let x = 0; x < W; x += step) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
       }
@@ -402,69 +490,123 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       }
 
-      // If dark theme, subtle cybernetic dot grid accent
-      if (theme.isDark) {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-        for (let x = 30; x < W; x += 54) {
-          for (let y = 30; y < H; y += 54) {
-            ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-      }
+      // Corner Crosshairs on left sanctuary
+      drawCrosshair(ctx, 100, 100);
+      drawCrosshair(ctx, 100, H - 100);
+      drawCrosshair(ctx, 1100, 100);
+      drawCrosshair(ctx, 1100, H - 100);
 
-      // 3. Content Block - Positioned at X = 540 for generous Avatar Clearance
-      // On LinkedIn, the PFP covers X = 0 to 450, Y = 400 to 792.
-      // Starting at X = 540 leaves a full 90px+ breathing room, covering NOTHING!
-      const startX = 540;
+      // Monospace Coordinates on left
+      ctx.font = "700 16px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = "#78716C";
+      ctx.fillText("12.9716° N, 77.5946° E // BLR", 100, H - 50);
 
-      // Kicker: // ESARAPU VARUN
-      ctx.font = `800 24px ${MONO}`;
-      ctx.fillStyle = theme.kickerColor;
-      ctx.fillText("// ESARAPU VARUN", startX, 155);
+      // Vertical Divider
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(1180, 80);
+      ctx.lineTo(1180, H - 80);
+      ctx.stroke();
 
-      // Main Headline: Architecting the intelligence layer.
-      ctx.font = `900 96px ${SANS}`;
-      ctx.fillStyle = theme.headlineColor;
+      const startX = 1320;
+
+      // 1. Tag
+      ctx.font = "700 24px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = "#047857";
+      ctx.fillText("// ESARAPU VARUN", startX, 150);
+
+      // 2. Headline
+      ctx.font = "900 86px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#1C1917";
       ctx.letterSpacing = "-0.045em";
-      ctx.fillText("Architecting the", startX, 268);
-      ctx.fillText("intelligence layer.", startX, 378);
+      ctx.fillText("Architecting the", startX, 252);
+      ctx.fillText("intelligence layer.", startX, 348);
 
-      // Sub-Headline: Production Agentic Retrieval Pipelines • Distributed PySpark Systems
-      ctx.font = `700 32px ${SANS}`;
-      ctx.fillStyle = theme.subtitleColor;
+      // 3. Subtitle
+      ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#57534E";
       ctx.letterSpacing = "-0.015em";
-      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 458);
+      ctx.fillText("Production Agentic Retrieval Pipelines • Distributed PySpark Systems", startX, 425);
 
-      // 4. Three High-Contrast Metrics Columns (Horizontal Flow on Left)
-      const colY = 560;
-      
-      // Column 1: ROLE
-      drawColumn(ctx, startX, colY, "ROLE", "Jr. AI & ML Engineer", "D Square Consulting", theme);
+      // 4. Separator
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(startX, 490);
+      ctx.lineTo(W - 140, 490);
+      ctx.stroke();
 
-      // Column 2: ACADEMIC
-      drawColumn(ctx, startX + 510, colY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation", theme);
+      // 5. 3 Metrics
+      const pillarY = 550;
+      drawPillarColumn(ctx, startX, pillarY, "ROLE", "Jr. AI & ML Engineer", "D Square Consulting", "#047857", "#1C1917", "#57534E");
+      drawPillarColumn(ctx, startX + 560, pillarY, "ACADEMIC", "B.E. Graduate (8.71 CGPA)", "ECE Silicon Foundation", "#047857", "#1C1917", "#57534E");
+      drawPillarColumn(ctx, startX + 1180, pillarY, "LATENCY", "Sub-15ms Inference", "PySpark & FastAPI", "#047857", "#1C1917", "#57534E");
 
-      // Column 3: LATENCY
-      drawColumn(ctx, startX + 1040, colY, "LATENCY", "Sub–15ms Inference", "PySpark & FastAPI", theme);
-
-      // Right side is completely untouched - pure, elegant, spacious breathing room!
+      drawUrlPill(ctx, W, H, "#1C1917", "#FFFFFF", "#A8A29E");
     }
 
-    function drawColumn(ctx, x, y, label, line1, line2, theme) {
-      // Small Cap Label
-      ctx.font = `800 17px ${MONO}`;
-      ctx.fillStyle = theme.colHeaderColor;
+    // =========================================================================
+    // DRAWING HELPERS
+    // =========================================================================
+    function drawPillarColumn(ctx, x, y, label, line1, line2, labelColor, titleColor, descColor) {
+      // Monospace Label
+      ctx.font = "800 17px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = labelColor;
       ctx.fillText(label, x, y);
 
-      // Big Bold Primary Value
-      ctx.font = `800 27px ${SANS}`;
-      ctx.fillStyle = theme.colValueColor;
-      ctx.fillText(line1, x, y + 36);
+      // Main Text (Big & Bold)
+      ctx.font = "800 27px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = titleColor;
+      ctx.fillText(line1, x, y + 38);
 
-      // Secondary Descriptor
-      ctx.font = `600 21px ${SANS}`;
-      ctx.fillStyle = theme.colSubColor;
-      ctx.fillText(line2, x, y + 68);
+      // Subtitle
+      ctx.font = "600 21px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = descColor;
+      ctx.fillText(line2, x, y + 70);
+    }
+
+    function drawUrlPill(ctx, W, H, textColor, bgColor, strokeColor) {
+      const urlX = W - 510;
+      const urlY = H - 85;
+      ctx.fillStyle = bgColor;
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2;
+      roundRect(ctx, urlX, urlY, 440, 52, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(urlX + 26, urlY + 26, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#10B981";
+      ctx.fill();
+
+      ctx.font = "700 20px 'IBM Plex Mono', Consolas, monospace";
+      ctx.fillStyle = textColor;
+      ctx.fillText("e-varun-portfolio.vercel.app ↗", urlX + 44, urlY + 33);
+    }
+
+    function drawCrosshair(ctx, x, y) {
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y);
+      ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10);
+      ctx.stroke();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
     }
 
     function triggerRender() {
@@ -492,7 +634,7 @@
       expCtx.drawImage(canvas, 0, 0, 1584, 396);
 
       const link = document.createElement('a');
-      link.download = `varun_banner_pure_left_style_${currentStyle}_1584x396_native.png`;
+      link.download = `varun_banner_right_aligned_style_${currentStyle}_1584x396.png`;
       link.href = expCanvas.toDataURL('image/png', 1.0);
       link.click();
     });
@@ -500,7 +642,7 @@
     // 2X RETINA EXPORT (3168 x 792)
     downloadRetinaBtn.addEventListener('click', () => {
       const link = document.createElement('a');
-      link.download = `varun_banner_pure_left_style_${currentStyle}_3168x792_retina.png`;
+      link.download = `varun_banner_right_aligned_style_${currentStyle}_3168x792.png`;
       link.href = canvas.toDataURL('image/png', 1.0);
       link.click();
     });
