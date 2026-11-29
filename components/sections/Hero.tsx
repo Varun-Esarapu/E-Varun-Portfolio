@@ -90,7 +90,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="intro"
-      className="relative flex flex-col justify-center px-4 sm:px-8 pt-32 md:pt-36 pb-20 border-b border-[#E5E7EB] min-h-[92vh]"
+      className="relative flex flex-col justify-center px-4 sm:px-8 pt-32 md:pt-36 pb-20 border-b border-[#E5E7EB] min-h-[92vh] overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto w-full">
         {/* BDSN Club & Editorial Dual-Stage Responsive Hero Grid */}
