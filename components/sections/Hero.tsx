@@ -231,7 +231,7 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/5] flex items-center justify-center select-none cursor-pointer"
+              className="relative w-full max-w-[280px] sm:max-w-[380px] lg:max-w-[400px] aspect-[4/5] flex items-center justify-center select-none cursor-pointer"
               onMouseEnter={handleVideoReplay}
               onClick={handleVideoReplay}
             >

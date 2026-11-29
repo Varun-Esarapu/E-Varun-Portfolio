@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <>
       {/* Floating Recruiter Mode Toggle Switch (BDSN Minimal Pill) */}
-      <div className="fixed top-5 right-4 sm:right-8 z-40">
+      <div className="fixed bottom-4 left-4 sm:bottom-auto sm:left-auto sm:top-5 sm:right-8 z-40">
         <button
           onClick={() => setIsRecruiterMode(!isRecruiterMode)}
           className={`flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-sans font-medium tracking-tight backdrop-blur-md transition-all duration-200 shadow-xs border cursor-pointer select-none active:scale-[0.98] ${

@@ -274,14 +274,14 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-20 right-0 w-[350px] sm:w-[400px] h-[520px] bg-white border border-[#E5E5E5] rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.12)] flex flex-col overflow-hidden"
+            className="absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(520px,calc(100dvh-7rem))] bg-white border border-[#E5E5E5] rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.12)] flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 border-b border-[#EBEBEB] bg-[#F8F8F8] flex justify-between items-center">

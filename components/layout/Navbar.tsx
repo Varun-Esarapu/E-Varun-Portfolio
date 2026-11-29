@@ -99,12 +99,12 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-[94vw]"
       >
-        <nav className="flex items-center gap-1 p-1.5 bg-white/95 backdrop-blur-md border border-[#E5E7EB] rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06)]">
+        <nav className="flex items-center gap-1 p-1.5 bg-white/95 backdrop-blur-md border border-[#E5E7EB] rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06)] overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className={`relative px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-sans font-medium tracking-tight transition-colors duration-200 z-10 select-none cursor-pointer ${
+              className={`relative px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-sans font-medium tracking-tight transition-colors duration-200 z-10 select-none cursor-pointer whitespace-nowrap shrink-0 ${
                 active === item.id
                   ? "!text-white font-semibold"
                   : "text-[#6B7280] hover:text-[#000000]"
