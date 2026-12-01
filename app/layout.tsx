@@ -5,6 +5,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Chatbot from "@/components/ui/Chatbot";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import CustomCursor from "@/components/ui/CustomCursor";
+import Spotlight from "@/components/ui/Spotlight";
 
 // Primary voice: Clean geometric modern sans with tight negative tracking (matches Poulo / TikTok Sans)
 const jakarta = Plus_Jakarta_Sans({
@@ -56,6 +58,8 @@ export default function RootLayout({
     <html lang="en" className={`${jakarta.variable} ${ibmMono.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased bg-[#FFFFFF] text-[#000000] selection:bg-[#ADFA1D] selection:text-[#000000]">
         <SmoothScroll>
+          <CustomCursor />
+          <Spotlight />
           <Navbar />
           <main className="relative z-10">{children}</main>
           <Footer />

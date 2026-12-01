@@ -19,13 +19,14 @@ const ExperienceCard = ({
     offset: ["0 1", "1.15 1"],
   });
 
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.65, 1]);
+  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const yProgress = useTransform(scrollYProgress, [0, 1], [40, 0]);
 
   return (
     <motion.div
       ref={cardRef}
-      style={{ scale: scaleProgress, opacity: opacityProgress }}
+      style={{ scale: scaleProgress, opacity: opacityProgress, y: yProgress }}
       className="w-full"
     >
       <div className="p-7 md:p-9 rounded-[28px] bg-[#F8F8F8] border border-[#EBEBEB] hover:border-[#D6D6D6] transition-all duration-300 group">

@@ -36,13 +36,14 @@ const ProjectCard = ({
     offset: ["0 1", "1.15 1"],
   });
 
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.65, 1]);
+  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const yProgress = useTransform(scrollYProgress, [0, 1], [40, 0]);
 
   return (
     <motion.div
       ref={cardRef}
-      style={{ scale: scaleProgress, opacity: opacityProgress }}
+      style={{ scale: scaleProgress, opacity: opacityProgress, y: yProgress }}
       className="h-full col-span-1"
     >
       <div className="h-full flex flex-col rounded-2xl bg-[#F8F8F8] border border-[#EBEBEB] hover:border-[#D6D6D6] overflow-hidden transition-all duration-300 group shadow-2xs hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.06)]">

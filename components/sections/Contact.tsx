@@ -18,9 +18,9 @@ export default function Contact() {
     <section id="contact" className="py-24 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, y: 40, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="p-8 sm:p-14 md:p-16 text-center rounded-[32px] bg-[#F8F8F8] border border-[#EBEBEB] relative overflow-hidden">
