@@ -120,9 +120,23 @@ export default function About() {
 
                 <div className="mt-6 pt-4 border-t border-[#EBEBEB] flex items-center justify-between text-xs font-sans text-[#6F6F6F]">
                   <span>Foundation → Production</span>
-                  <span className="text-[#0A0A0A] font-semibold">
-                    Verified Pipelines
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    {/* Lightweight hairline isometric cube accent */}
+                    <svg
+                      viewBox="0 0 36 36"
+                      className="w-6 h-6 text-[#0A0A0A]/60 hover:text-[#0A0A0A] transition-transform duration-300 hover:rotate-12 hover:scale-110"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                    >
+                      <polygon points="18,4 30,11 30,25 18,32 6,25 6,11" />
+                      <polyline points="6,11 18,18 30,11" />
+                      <line x1="18" y1="18" x2="18" y2="32" stroke="#5CA904" strokeWidth="1.5" />
+                    </svg>
+                    <span className="text-[#0A0A0A] font-semibold">
+                      Verified Pipelines
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

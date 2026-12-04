@@ -281,7 +281,7 @@ export default function Chatbot() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(520px,calc(100dvh-7rem))] bg-white border border-[#E5E5E5] rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.12)] flex flex-col overflow-hidden"
+            className="absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(520px,calc(100dvh-7rem))] bg-white/90 backdrop-blur-xl border border-white/60 ring-1 ring-black/5 rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.14)] flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 border-b border-[#EBEBEB] bg-[#F8F8F8] flex justify-between items-center">

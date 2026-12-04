@@ -4,12 +4,14 @@ import { motion } from "framer-motion";
 import { ShimmerButton, Badge } from "@/components/ui/AceternityUI";
 import { Mail, ArrowUpRight, Copy, Check } from "lucide-react";
 import { useState } from "react";
+import { showToast } from "@/components/ui/Toast";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("varunesarapu@gmail.com");
+    showToast("Email copied to clipboard");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

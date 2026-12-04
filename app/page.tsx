@@ -28,14 +28,21 @@ export default function Home() {
 
   return (
     <>
-      {/* Floating Recruiter Mode Toggle Switch (BDSN Minimal Pill) */}
-      <div className="fixed bottom-4 left-4 sm:bottom-auto sm:left-auto sm:top-5 sm:right-8 z-40">
+      {/* Floating Recruiter Mode Toggle Switch + ⌘K Command Palette Trigger */}
+      <div className="fixed bottom-4 left-4 sm:bottom-auto sm:left-auto sm:top-5 sm:right-8 z-40 flex items-center gap-2">
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+          className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-sans font-medium bg-white/80 backdrop-blur-xl border border-white/60 ring-1 ring-black/5 text-[#0A0A0A] hover:bg-white transition-all duration-200 shadow-xs cursor-pointer select-none active:scale-[0.98]"
+          title="Open Command Palette (⌘K / Ctrl+K)"
+        >
+          <kbd className="text-[11px] font-sans font-semibold text-[#6F6F6F]">⌘K</kbd>
+        </button>
         <button
           onClick={() => setIsRecruiterMode(!isRecruiterMode)}
-          className={`flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-sans font-medium tracking-tight backdrop-blur-md transition-all duration-200 shadow-xs border cursor-pointer select-none active:scale-[0.98] ${
+          className={`flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-sans font-medium tracking-tight backdrop-blur-xl transition-all duration-200 shadow-xs border cursor-pointer select-none active:scale-[0.98] ${
             isRecruiterMode
               ? "bg-[#000000] !text-white border-[#000000]"
-              : "bg-white/95 !text-[#000000] hover:bg-[#F7F7F7] border-[#E5E7EB]"
+              : "bg-white/80 !text-[#000000] hover:bg-white border-white/60 ring-1 ring-black/5"
           }`}
           title="Toggle 60-Second Executive Recruiter Mode"
         >
