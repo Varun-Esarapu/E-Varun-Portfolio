@@ -87,22 +87,9 @@ const ExperienceCard = ({
 
             <div className="mt-6 pt-4 border-t border-[#EBEBEB] flex items-center justify-between text-xs font-sans text-[#6F6F6F]">
               <span>Role: {job.company.includes("D Square") ? "Jr. AI & ML Engineer" : "AI Operator Intern"}</span>
-              <div className="flex items-center gap-2">
-                <svg
-                  viewBox="0 0 32 32"
-                  className="w-5 h-5 text-[#0A0A0A]/60 hover:text-[#0A0A0A] transition-transform duration-300 hover:scale-110"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                >
-                  <polygon points="16,5 28,11 16,17 4,11" stroke="#5CA904" />
-                  <polyline points="4,16 16,22 28,16" />
-                  <polyline points="4,21 16,27 28,21" />
-                </svg>
-                <span className="text-[#000000] font-semibold">
-                  {job.company.includes("D Square") ? "Active Engineer" : "Completed"}
-                </span>
-              </div>
+              <span className="text-[#000000] font-semibold">
+                {job.company.includes("D Square") ? "Active Engineer" : "Completed"}
+              </span>
             </div>
           </div>
         </div>

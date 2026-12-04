@@ -4,18 +4,13 @@ import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Network, Database, Cpu, Activity, Layout, Mic, ShieldCheck, FileText, Smartphone, Server, Layers } from "lucide-react";
 
-// Helper component for consistent architecture blocks with hover "Why" explanation
-const ArchBlock = ({ icon: Icon, title, why }: { icon: any; title: string; why?: string }) => (
-  <div className="relative bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#0A0A0A] p-4 rounded-xl flex flex-col items-center flex-1 w-full text-center transition-colors duration-200 group shadow-2xs">
+// Helper component for consistent architecture blocks
+const ArchBlock = ({ icon: Icon, title }: { icon: any, title: string }) => (
+  <div className="bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#0A0A0A] p-4 rounded-xl flex flex-col items-center flex-1 w-full text-center transition-colors duration-200 group shadow-2xs">
     <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center mb-2 group-hover:bg-[#ADFA1D] transition-colors duration-200">
       <Icon className="text-[#0A0A0A]" size={18} />
     </div>
     <span className="text-[11px] text-[#0A0A0A] font-semibold tracking-tight uppercase mt-1 block font-sans">{title}</span>
-    {why && (
-      <div className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2.5 rounded-xl bg-[#0A0A0A] text-white text-[11px] leading-snug font-sans shadow-xl border border-white/10 z-30">
-        {why}
-      </div>
-    )}
   </div>
 );
 
@@ -36,13 +31,13 @@ const architectures: Record<string, React.ReactNode> = {
         <h4 className="text-[#0A0A0A] font-sans font-semibold text-xl sm:text-2xl mt-2 tracking-tight">Auto-STAIR: Agentic Multi-Hop Retrieval</h4>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-2 md:gap-3 w-full">
-        <ArchBlock icon={FileText} title="Dynamic ToC Induction" why="Preserves hierarchical document structure without brittle fixed-size chunking." />
+        <ArchBlock icon={FileText} title="Dynamic ToC Induction" />
         <Arrow />
-        <ArchBlock icon={Network} title="LangGraph Multi-Hop" why="Orchestrates stateful multi-step reasoning across nested document sections." />
+        <ArchBlock icon={Network} title="LangGraph Multi-Hop" />
         <Arrow />
-        <ArchBlock icon={ShieldCheck} title="Zero-Shot Trie" why="Constrains agentic routing to valid prefixes, eliminating hallucinated paths." />
+        <ArchBlock icon={ShieldCheck} title="Zero-Shot Trie" />
         <Arrow />
-        <ArchBlock icon={Cpu} title="Constrained Reasoning" why="Ensures grounded, verifiable answers with deterministic citation trails." />
+        <ArchBlock icon={Cpu} title="Constrained Reasoning" />
       </div>
       <p className="text-[#6F6F6F] text-xs sm:text-sm text-center mt-4 max-w-xl leading-relaxed font-sans">
         Eliminates brittle chunking through dynamic Table-of-Contents induction and multi-hop LangGraph traversal. Zero-shot Trie prefix validation constrains agentic routing to eliminate hallucinated document paths during multi-step reasoning.
@@ -58,11 +53,11 @@ const architectures: Record<string, React.ReactNode> = {
         <h4 className="text-[#0A0A0A] font-sans font-semibold text-xl sm:text-2xl mt-2 tracking-tight">Cinematch: Distributed ALS Architecture</h4>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-2 md:gap-3 w-full">
-        <ArchBlock icon={Database} title="32M+ MovieLens" why="Large-scale real-world user-item interaction dataset for collaborative filtering." />
+        <ArchBlock icon={Database} title="32M+ MovieLens" />
         <Arrow />
-        <ArchBlock icon={Cpu} title="PySpark 3.5 MLlib" why="Distributed ALS matrix factorization scaling cleanly across 32M+ records." />
+        <ArchBlock icon={Cpu} title="PySpark 3.5 MLlib" />
         <Arrow />
-        <ArchBlock icon={Server} title="Django REST + PG15" why="Decoupled microservice API with indexed composite keys for <15ms inference." />
+        <ArchBlock icon={Server} title="Django REST + PG15" />
         <Arrow />
         <ArchBlock icon={Layout} title="Streamlit + TMDB" />
       </div>
@@ -146,11 +141,11 @@ const architectures: Record<string, React.ReactNode> = {
         <h4 className="text-[#0A0A0A] font-sans font-semibold text-xl sm:text-2xl mt-2 tracking-tight">Distributed Recommendation System</h4>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-2 md:gap-3 w-full">
-        <ArchBlock icon={Database} title="32M+ MovieLens" why="Large-scale real-world user-item interaction dataset for collaborative filtering." />
+        <ArchBlock icon={Database} title="32M+ MovieLens" />
         <Arrow />
-        <ArchBlock icon={Cpu} title="PySpark 3.5 MLlib" why="Distributed ALS matrix factorization scaling cleanly across 32M+ records." />
+        <ArchBlock icon={Cpu} title="PySpark 3.5 MLlib" />
         <Arrow />
-        <ArchBlock icon={Server} title="Django REST + PG15" why="Decoupled microservice API with indexed composite keys for <15ms inference." />
+        <ArchBlock icon={Server} title="Django REST + PG15" />
         <Arrow />
         <ArchBlock icon={Layout} title="Streamlit + TMDB" />
       </div>
@@ -199,7 +194,7 @@ export default function ArchitectureModal({
             initial={{ opacity: 0, scale: 0.96, y: 16 }} 
             animate={{ opacity: 1, scale: 1, y: 0 }} 
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            className="relative bg-white/90 backdrop-blur-xl border border-white/60 ring-1 ring-black/5 rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl z-10"
+            className="relative bg-[#FFFFFF] border border-[#E5E5E5] rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl z-10"
           >
             <div className="p-4 border-b border-[#E5E5E5] flex justify-between items-center bg-[#F8F8F8]">
               <span className="font-sans text-xs uppercase tracking-wider text-[#6F6F6F] font-semibold pl-2">

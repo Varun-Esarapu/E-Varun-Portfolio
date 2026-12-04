@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import ArchitectureModal from "@/components/ui/ArchitectureModal";
@@ -46,7 +46,7 @@ const ProjectCard = ({
       style={{ scale: scaleProgress, opacity: opacityProgress, y: yProgress }}
       className="h-full col-span-1"
     >
-      <div className="h-full flex flex-col rounded-2xl bg-[#F8F8F8] border border-[#EBEBEB] hover:border-[#D6D6D6] overflow-hidden transition-[border-color,box-shadow] duration-300 group shadow-2xs hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.06)]">
+      <div className="h-full flex flex-col rounded-2xl bg-[#F8F8F8] border border-[#EBEBEB] hover:border-[#D6D6D6] overflow-hidden transition-all duration-300 group shadow-2xs hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.06)]">
         {/* Project Thumbnail Image with Clean Modern Framing */}
         <div className="relative bg-[#F0F0F0] overflow-hidden flex items-center justify-center shrink-0 h-56 border-b border-[#EBEBEB] w-full">
           <div
@@ -178,15 +178,6 @@ const ProjectCard = ({
 
 export default function Projects() {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const onOpenPipeline = (e: Event) => {
-      const custom = e as CustomEvent<string>;
-      if (custom.detail) setActiveModalId(custom.detail);
-    };
-    window.addEventListener("open-project-pipeline", onOpenPipeline);
-    return () => window.removeEventListener("open-project-pipeline", onOpenPipeline);
-  }, []);
 
   return (
     <section id="projects" className="py-24 border-b border-[#EBEBEB] relative">

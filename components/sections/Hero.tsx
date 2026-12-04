@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { motion, animate, useScroll, useTransform } from "framer-motion";
 import { ShimmerButton } from "@/components/ui/AceternityUI";
 import { ArrowUpRight, FileText } from "lucide-react";
-import { showToast } from "@/components/ui/Toast";
 
 export default function Hero() {
   const [text1, setText1] = useState("");
@@ -156,7 +155,6 @@ export default function Hero() {
                 href="/Varun_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => showToast("Opening Resume PDF")}
               >
                 <FileText size={15} className="text-[#6B7280]" />
                 <span className="!text-[#000000] font-medium">Download Resume (PDF)</span>
@@ -212,13 +210,12 @@ export default function Hero() {
             style={{ perspective: 1200 }}
             className="lg:col-span-5 w-full flex flex-col items-center justify-center relative"
           >
-            {/* Atmospheric Backlight (The Amaterasu Signature) - GSAP data-speed wrapper decoupled from Framer Motion scale */}
-            <div data-speed="0.75" className="absolute -inset-10 sm:-inset-16 pointer-events-none -z-10">
-              <motion.div
-                style={{ scale: auraScale, opacity: auraOpacity }}
-                className="w-full h-full rounded-full bg-[radial-gradient(circle_at_center,rgba(253,230,138,0.22)_0%,rgba(16,185,129,0.15)_50%,transparent_75%)] blur-3xl"
-              />
-            </div>
+            {/* Atmospheric Backlight (The Amaterasu Signature) - expands gently as you scroll */}
+            <motion.div
+              data-speed="0.75"
+              style={{ scale: auraScale, opacity: auraOpacity }}
+              className="absolute -inset-10 sm:-inset-16 rounded-full bg-[radial-gradient(circle_at_center,rgba(253,230,138,0.22)_0%,rgba(16,185,129,0.15)_50%,transparent_75%)] blur-3xl pointer-events-none -z-10"
+            />
 
             {/* Floating Portrait Stage with 3D Perspective - Borderless, Zero Card Box */}
             <motion.div

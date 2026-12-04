@@ -2,7 +2,7 @@
 
 import { motion, Variants } from "framer-motion";
 import { SectionHeading, Badge } from "@/components/ui/AceternityUI";
-import { Code2, Database, Cpu, Cloud, Terminal, ArrowUpRight } from "lucide-react";
+import { Code2, Database, Cpu, Cloud, Terminal } from "lucide-react";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -15,25 +15,6 @@ const containerVariants: Variants = {
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
-const skillProofs: Record<string, { project: string; metric: string }> = {
-  "LangGraph": {
-    project: "Auto-STAIR",
-    metric: "Multi-hop agentic retrieval without brittle chunking",
-  },
-  "PySpark (MLlib)": {
-    project: "Cinematch",
-    metric: "Distributed ALS over 32M+ records (<15ms latency)",
-  },
-  "FastAPI": {
-    project: "Production Microservices",
-    metric: "Low-latency async REST serving & ML inference",
-  },
-  "Trie Indexing": {
-    project: "Auto-STAIR",
-    metric: "Zero-shot prefix validation eliminating hallucinated paths",
-  },
 };
 
 export default function Skills() {
@@ -99,36 +80,16 @@ export default function Skills() {
                       </span>
                     </div>
 
-                    {/* Skill chips in clean white pills with Hover Card proof */}
+                    {/* Skill chips in clean white pills */}
                     <div className="flex flex-wrap gap-2 pt-1">
-                      {category.skills.map((skill) => {
-                        const proof = skillProofs[skill];
-                        return (
-                          <div key={skill} className="relative group/skill">
-                            <span
-                              className={`inline-flex items-center gap-1 px-3.5 py-1.5 bg-white border text-[#0A0A0A] text-xs font-sans font-medium tracking-tight rounded-full transition-colors duration-200 shadow-2xs ${
-                                proof
-                                  ? "border-[#D4D4D8] hover:border-[#0A0A0A] cursor-pointer"
-                                  : "border-[#E5E5E5] hover:border-[#0A0A0A] cursor-default"
-                              }`}
-                            >
-                              {skill}
-                              {proof && <ArrowUpRight size={11} className="text-[#6F6F6F] group-hover/skill:text-[#0A0A0A] transition-colors" />}
-                            </span>
-
-                            {proof && (
-                              <div className="pointer-events-none opacity-0 translate-y-1 group-hover/skill:opacity-100 group-hover/skill:translate-y-0 transition-all duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-3 rounded-xl bg-[#0A0A0A] text-white shadow-xl border border-white/10 z-30">
-                                <div className="text-[10px] uppercase tracking-wider text-[#ADFA1D] font-semibold mb-0.5">
-                                  {proof.project}
-                                </div>
-                                <div className="text-[11px] leading-snug text-white/90 font-sans">
-                                  {proof.metric}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                      {category.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3.5 py-1.5 bg-white border border-[#E5E5E5] text-[#0A0A0A] hover:border-[#0A0A0A] text-xs font-sans font-medium tracking-tight rounded-full transition-colors duration-200 cursor-default shadow-2xs"
+                        >
+                          {skill}
+                        </span>
+                      ))}
                     </div>
                   </div>
 

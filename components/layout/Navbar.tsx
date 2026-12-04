@@ -99,7 +99,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-[94vw]"
       >
-        <nav className="flex items-center gap-1 p-1.5 bg-white/80 backdrop-blur-xl border border-white/60 ring-1 ring-black/5 rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.08)] overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="flex items-center gap-1 p-1.5 bg-white/95 backdrop-blur-md border border-[#E5E7EB] rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06)] overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {navItems.map((item) => (
             <button
               key={item.id}

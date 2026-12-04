@@ -1,55 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 export default function Spotlight() {
-  const mouseX = useMotionValue(-1000);
-  const mouseY = useMotionValue(-1000);
-  const intensity = useMotionValue(0.04);
-
-  const springX = useSpring(mouseX, { stiffness: 300, damping: 35, mass: 0.4 });
-  const springY = useSpring(mouseY, { stiffness: 300, damping: 35, mass: 0.4 });
-  const springIntensity = useSpring(intensity, { stiffness: 200, damping: 25 });
-
-  const background = useMotionTemplate`radial-gradient(600px circle at ${springX}px ${springY}px, rgba(173, 250, 29, ${springIntensity}), transparent 80%)`;
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
-    // Disable spotlight on touch-only devices
-    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
-
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      setMousePosition({
+        x: e.clientX,
+        y: e.clientY,
+      });
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const isInteractive =
-        target.tagName.toLowerCase() === "a" ||
-        target.tagName.toLowerCase() === "button" ||
-        Boolean(target.closest("a")) ||
-        Boolean(target.closest("button")) ||
-        Boolean(target.closest(".group"));
-      intensity.set(isInteractive ? 0.08 : 0.04);
+      const target = e.target as HTMLElement;
+      // Increase spotlight intensity if hovering over clickable elements
+      if (target.tagName.toLowerCase() === 'a' || target.tagName.toLowerCase() === 'button' || target.closest('a') || target.closest('button') || target.closest('.group')) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
+      }
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("mouseover", handleMouseOver, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [mouseX, mouseY, intensity]);
+  }, []);
 
   return (
     <motion.div
-      className="pointer-events-none fixed inset-0 z-30"
-      style={{ background }}
+      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
+      animate={{
+        background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(212, 175, 55, ${isHovering ? 0.08 : 0.04}), transparent 80%)`,
+      }}
+      transition={{ type: "tween", ease: "backOut", duration: 0 }}
     />
   );
 }
